@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="sv">
+
+  <head>
+
+    <meta charset="UTF-8" />
+
+    <meta
+
+      name="viewport"
+
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+
+    />
+
+    <meta name="theme-color" content="#4a5c3a" />
+    <meta name="description" content="VIC-20-inspirerat bombningsspel – Blitz Bomber" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Blitz Bomber" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <title>Blitz Bomber</title>
+
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/pwa-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512.png" />
+
+    <link rel="stylesheet" href="/styles.css" />
+
+  </head>
+
+  <body>
+
+    <section id="app" class="app">
+
+      <header id="hud" class="hud" aria-label="Poäng och nivå">
+        <div class="hud__block hud__score">
+          <span class="hud__label">SCORE</span>
+          <span id="hud-score" class="hud__value">0</span>
+        </div>
+        <div class="hud__right">
+          <div class="hud__block hud__best">
+            <span class="hud__label">BEST</span>
+            <span id="hud-best" class="hud__value">0</span>
+          </div>
+          <div class="hud__block hud__level">
+            <span class="hud__label">LEVEL</span>
+            <span id="hud-level" class="hud__value">1</span>
+          </div>
+        </div>
+      </header>
+
+
+
+      <main id="game-stage" class="game-stage">
+
+        <section id="game-wrap" class="game-wrap">
+
+          <canvas id="game" aria-label="Blitz Bomber spelyta"></canvas>
+
+          <section id="overlay" class="overlay" hidden>
+
+            <p id="overlay-title" class="overlay__title">Blitz Bomber</p>
+
+            <p id="overlay-sub" class="overlay__sub">Tryck eller klicka för att starta</p>
+
+          </section>
+
+          <section id="pause-panel" class="pause-panel" hidden>
+            <p class="pause-panel__title">PAUSED</p>
+            <p class="pause-panel__sub">Tryck PAUSE eller P för att fortsätta</p>
+            <button type="button" id="btn-reset-best" class="pause-panel__btn">
+              Nollställ rekord
+            </button>
+          </section>
+
+        </section>
+
+      </main>
+
+
+
+      <section id="level-complete" class="level-complete" hidden aria-live="polite">
+
+        <div class="level-complete__card">
+
+          <p id="level-complete-title" class="level-complete__title">Level 1 klar!</p>
+
+          <dl class="level-complete__stats">
+
+            <div class="level-complete__row" id="level-complete-altitude-row" hidden>
+
+              <dt>Flyghöjd</dt>
+
+              <dd id="level-complete-altitude">+0</dd>
+
+            </div>
+
+
+            <div class="level-complete__row">
+
+              <dt>Nivåbonus</dt>
+
+              <dd id="level-complete-bonus">+0</dd>
+
+            </div>
+
+            <div class="level-complete__row level-complete__row--main">
+
+              <dt>Poäng</dt>
+
+              <dd id="level-complete-score">0</dd>
+
+            </div>
+
+            <div class="level-complete__row">
+
+              <dt>Rekord</dt>
+
+              <dd id="level-complete-best">0</dd>
+
+            </div>
+
+          </dl>
+
+          <button type="button" id="btn-next-level" class="level-complete__btn">
+
+            Play Level 2
+
+          </button>
+
+        </div>
+
+      </section>
+
+
+
+      <footer id="mobile-controls" class="mobile-controls" aria-label="Spelkontroller">
+        <section class="mobile-controls__top">
+          <button
+            type="button"
+            id="btn-pause"
+            class="mobile-controls__pause"
+            aria-label="Pausa spelet"
+          >
+            PAUSE
+          </button>
+
+          <button
+            type="button"
+            id="btn-sound"
+            class="mobile-controls__sound"
+            aria-label="Ljud på"
+            aria-pressed="false"
+          >
+            ♪
+          </button>
+        </section>
+
+        <div class="mobile-controls__deck">
+          <img
+            id="cockpit-bg"
+            class="mobile-controls__cockpit"
+            alt=""
+            decoding="async"
+          />
+
+          <div class="mobile-controls__deck-ui">
+            <section class="mobile-controls__bombs" aria-label="Bombkontroller">
+              <p class="mobile-controls__nuke-readout" aria-live="polite">
+                <span id="nuke-count" class="mobile-controls__nuke-readout-value">0</span>
+              </p>
+
+              <button type="button" id="btn-bomb" class="mobile-controls__bomb" aria-label="Släpp bomb">
+                <img
+                  id="bomb-btn-up"
+                  class="mobile-controls__bomb-img mobile-controls__bomb-img--up"
+                  alt=""
+                  decoding="async"
+                />
+                <img
+                  id="bomb-btn-down"
+                  class="mobile-controls__bomb-img mobile-controls__bomb-img--down"
+                  alt=""
+                  decoding="async"
+                />
+              </button>
+
+              <button
+                type="button"
+                id="btn-nuclear"
+                class="mobile-controls__nuke"
+                aria-label="Nuclear bomb"
+                disabled
+              >
+                <img
+                  id="nuke-btn-up"
+                  class="mobile-controls__nuke-img mobile-controls__nuke-img--up"
+                  alt=""
+                  decoding="async"
+                />
+                <img
+                  id="nuke-btn-down"
+                  class="mobile-controls__nuke-img mobile-controls__nuke-img--down"
+                  alt=""
+                  decoding="async"
+                />
+              </button>
+            </section>
+          </div>
+        </div>
+      </footer>
+
+    </section>
+
+    <script type="module" src="/src/main.js"></script>
+
+  </body>
+
+</html>
+
